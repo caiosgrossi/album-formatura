@@ -77,12 +77,31 @@ main{max-width:520px;margin:-80px auto 0;padding:0 16px calc(40px + env(safe-are
       <input class="vis" type="file" id="gal" accept="image/*,video/*" multiple>
     </div>
     <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Vai direto para o álbum particular dela. Ninguém mais vê.</p>
+    <div class="tray" id="tray" aria-live="polite">
+      <div class="trayhead"><b id="trayTitle">Selecionadas</b><button type="button" class="link" id="clear">Limpar tudo</button></div>
+      <p class="trayhint">Toque no × para tirar uma foto. Nada é enviado antes de você confirmar.</p>
+      <div class="grid" id="sel"></div>
+      <p class="warn" id="warn"></p>
+      <button type="button" class="btn p go" id="go">Enviar</button>
+    </div>
   </section>
 
 <style>
+.tray{display:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.tray.on{display:block;animation:fade .3s both}
+.trayhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.trayhead b{font-size:17px;color:var(--plum)}
+.link{border:0;background:none;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.trayhint{margin:0 0 12px;color:var(--mute);font-size:13px}
+.ph .rm{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--plum);font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.ph .rm::after{content:"";position:absolute;inset:-7px}
+.ph.stage{animation:pop .25s both}
+.warn{margin:10px 0 0;color:#a0302f;font-size:13px;min-height:0}
+.warn:empty{display:none}
+.go{width:100%;margin-top:14px;border:0;font:inherit;font-weight:700;font-size:18px}
 .sent{margin-top:22px;display:none}
 .sent.on{display:block;animation:fade .4s both}
-.sent h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-weight:500;font-size:30px;line-height:1.1;margin:0 0 4px;color:var(--plum)}
+.sent h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:500;font-size:30px;line-height:1.1;margin:0 0 4px;color:var(--plum)}
 .sent .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ph{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#f3e7e6 center/cover no-repeat;display:grid;place-items:center;color:var(--plum);font-weight:600;font-size:13px;animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
@@ -113,7 +132,7 @@ footer.corp p{margin:0;font-size:11.5px;color:#9a8ea0}
 </style>
   <section class="sent" id="sent" aria-live="polite">
     <h2 id="sentTitle">Suas fotos</h2>
-    <p class="sub" id="sentSub">Pode continuar mandando. Cada uma sobe sozinha.</p>
+    <p class="sub" id="sentSub"></p>
     <div class="grid" id="grid"></div>
     <div class="thanks" id="thanks">
       <svg viewBox="0 0 24 24" fill="#d99a96"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2.1 0 3.6 1.2 4.4 2.6h2.4C14 6.2 15.5 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>
@@ -139,48 +158,81 @@ footer.corp p{margin:0;font-size:11.5px;color:#9a8ea0}
 
   const $ = id => document.getElementById(id);
   const quem = $('quem'), grid = $('grid'), sent = $('sent'), thanks = $('thanks');
+  const tray = $('tray'), sel = $('sel'), go = $('go'), warn = $('warn');
   try { quem.value = localStorage.getItem('fotos-quem') || ''; } catch (e) {}
   quem.addEventListener('input', () => { try { localStorage.setItem('fotos-quem', quem.value); } catch (e) {} });
 
-  const fila = [];
-  let ativo = false, ok = 0, total = 0;
   const TIPOS = {heic:'image/heic',heif:'image/heif',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',mov:'video/quicktime',mp4:'video/mp4'};
   const tipoDe = f => f.type || TIPOS[(f.name.split('.').pop() || '').toLowerCase()] || '';
+  const plural = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
 
-  function tile(f, tipo){
+  function thumb(el, f, tipo){
+    if (/^image\/(jpeg|png|gif|webp)/.test(tipo)) { el.style.backgroundImage = 'url(' + URL.createObjectURL(f) + ')'; }
+    else { el.textContent = /^video/.test(tipo) ? 'vídeo' : 'foto'; }
+  }
+
+  /* ---------- 1. selecionar (nada é enviado ainda) ---------- */
+  let staged = [];
+  function stage(files){
+    const ruins = [];
+    Array.from(files).forEach(f => {
+      const tipo = tipoDe(f);
+      if (!/^(image|video)\//.test(tipo)) return ruins.push((f.name || 'arquivo') + ': não é foto nem vídeo');
+      if (f.size > MAX) return ruins.push((f.name || 'arquivo') + ': grande demais (máx. 35 MB)');
+      const el = document.createElement('div');
+      el.className = 'ph stage';
+      thumb(el, f, tipo);
+      const rm = document.createElement('button');
+      rm.type = 'button'; rm.className = 'rm'; rm.setAttribute('aria-label', 'Tirar esta foto'); rm.textContent = '×';
+      el.appendChild(rm);
+      const it = { f, tipo, el };
+      rm.addEventListener('click', () => { staged = staged.filter(x => x !== it); el.remove(); drawTray(); });
+      staged.push(it);
+      sel.appendChild(el);
+    });
+    warn.textContent = ruins.length ? 'Não deu para adicionar ' + ruins.join('; ') + '.' : '';
+    drawTray();
+    if (staged.length) tray.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function drawTray(){
+    const n = staged.length;
+    tray.classList.toggle('on', n > 0 || !!warn.textContent);
+    $('trayTitle').textContent = n ? plural(n, 'selecionada', 'selecionadas') : 'Nenhuma selecionada';
+    go.textContent = 'Enviar ' + plural(n, 'foto', 'fotos');
+    go.disabled = !n; go.style.opacity = n ? '' : '.5';
+  }
+  $('clear').addEventListener('click', () => { staged = []; sel.innerHTML = ''; warn.textContent = ''; drawTray(); });
+  go.addEventListener('click', () => {
+    if (!staged.length) return;
+    const lote = staged; staged = []; sel.innerHTML = ''; warn.textContent = ''; drawTray();
+    lote.forEach(enfileirar);
+    sent.classList.add('on');
+    resumo(); proximo();
+    sent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ---------- 2. enviar o lote, uma de cada vez ---------- */
+  const fila = [];
+  let ativo = false, ok = 0;
+  function enfileirar(s){
     const el = document.createElement('div');
     el.className = 'ph';
-    if (/^image\/(jpeg|png|gif|webp)/.test(tipo)) el.style.backgroundImage = 'url(' + URL.createObjectURL(f) + ')';
-    else el.textContent = /^video/.test(tipo) ? 'vídeo' : 'foto';
+    thumb(el, s.f, s.tipo);
     el.insertAdjacentHTML('beforeend',
       '<div class="ov"><svg class="ring" viewBox="0 0 46 46"><circle class="bg" cx="23" cy="23" r="18"/><circle class="fg" cx="23" cy="23" r="18"/></svg></div>' +
       '<div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#5a2d8c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>' +
       '<div class="msg"></div><button class="retry" type="button">Tentar de novo</button>');
     grid.prepend(el);
-    return el;
+    const it = { f: s.f, tipo: s.tipo, el };
+    el.querySelector('.retry').addEventListener('click', () => { el.className = 'ph'; setProg(it, 0); fila.push(it); resumo(); proximo(); });
+    fila.push(it);
   }
   function setProg(it, p){ it.el.querySelector('.fg').style.strokeDashoffset = String(113 * (1 - Math.max(0, Math.min(1, p)))); }
-  function falha(it, msg){
-    it.el.className = 'ph err';
-    it.el.querySelector('.msg').textContent = msg;
-  }
+  function falha(it, msg){ it.el.className = 'ph err'; it.el.querySelector('.msg').textContent = msg; }
   function resumo(){
-    $('sentTitle').textContent = ok === 1 ? '1 foto enviada' : ok + ' fotos enviadas';
-    $('sentSub').textContent = fila.length || ativo ? 'Enviando… pode continuar mandando.' : 'Pode continuar mandando. Cada uma sobe sozinha.';
-  }
-
-  function add(files){
-    sent.classList.add('on');
-    Array.from(files).forEach(f => {
-      const tipo = tipoDe(f), el = tile(f, tipo), it = { f, tipo, el };
-      total++;
-      el.querySelector('.retry').addEventListener('click', () => { el.className = 'ph'; setProg(it, 0); fila.push(it); proximo(); });
-      if (!/^(image|video)\//.test(tipo)) return falha(it, 'Só fotos e vídeos');
-      if (f.size > MAX) return falha(it, 'Grande demais (máx. 35 MB)');
-      fila.push(it);
-    });
-    resumo();
-    proximo();
+    const faltam = fila.length + (ativo ? 1 : 0);
+    $('sentTitle').textContent = plural(ok, 'foto enviada', 'fotos enviadas');
+    $('sentSub').textContent = faltam ? 'Enviando… ' + (faltam === 1 ? 'falta 1' : 'faltam ' + faltam) + '. Deixe a página aberta.' : 'Quer mandar mais? É só escolher de novo lá em cima.';
   }
 
   function proximo(){
@@ -191,30 +243,29 @@ footer.corp p{margin:0;font-size:11.5px;color:#9a8ea0}
     const r = new FileReader();
     r.onload = () => {
       const b64 = String(r.result).split(',')[1] || '';
-      const x = new XMLHttpRequest();
-      x.open('POST', ENDPOINT);
-      x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
-      x.upload.onprogress = e => { if (e.lengthComputable) setProg(it, .05 + .85 * e.loaded / e.total); };
-      x.onload = () => {
-        let res = null; try { res = JSON.parse(x.responseText); } catch (e) {}
-        if (x.status >= 200 && x.status < 300 && res && res.ok) {
-          setProg(it, 1); it.el.className = 'ph ok'; ok++;
-          thanks.classList.add('on');
-        } else falha(it, (res && res.erro) || 'Não foi. Tente de novo');
-        ativo = false; proximo();
-      };
-      x.onerror = () => { falha(it, 'Sem conexão. Tente de novo'); ativo = false; proximo(); };
-      x.send(JSON.stringify({ b64, nome: it.f.name || 'foto.jpg', tipo: it.tipo, quem: quem.value }));
+      /* envio "simples" (text/plain, sem ouvir progresso) para o navegador não pedir permissão antes */
+      let p = .08;
+      const anim = setInterval(() => { p += (.9 - p) * .06; setProg(it, p); }, 200);
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ b64, nome: it.f.name || 'foto.jpg', tipo: it.tipo, quem: quem.value }) })
+        .then(r => r.text())
+        .then(t => {
+          let res = null; try { res = JSON.parse(t); } catch (e) {}
+          if (!res || !res.ok) throw new Error((res && res.erro) || 'Não foi. Tente de novo');
+          clearInterval(anim); setProg(it, 1); it.el.className = 'ph ok'; ok++; thanks.classList.add('on');
+        })
+        .catch(e => { clearInterval(anim); falha(it, e && e.message && !/fetch|network|load/i.test(e.message) ? e.message : 'Sem conexão. Tente de novo'); })
+        .finally(() => { ativo = false; resumo(); proximo(); });
     };
-    r.onerror = () => { falha(it, 'Não consegui ler'); ativo = false; proximo(); };
+    r.onerror = () => { falha(it, 'Não consegui ler'); ativo = false; resumo(); proximo(); };
     r.readAsDataURL(it.f);
   }
 
   ['cam', 'gal'].forEach(id => {
     const inp = $(id);
-    inp.addEventListener('change', () => { if (inp.files && inp.files.length) add(inp.files); inp.value = ''; });
+    inp.addEventListener('change', () => { if (inp.files && inp.files.length) stage(inp.files); inp.value = ''; });
   });
-
+  drawTray();
 }
 </script>
 </body>

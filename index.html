@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fotos · Dra. Giovanna</title>
+<meta name="description" content="Mande suas fotos da formatura de Medicina da Dra. Giovanna. Sem app, sem login.">
+<meta name="theme-color" content="#fdf8f7">
+<meta property="og:title" content="Fotos da formatura · Dra. Giovanna">
+<meta property="og:description" content="Tirou uma foto bonita? Manda pra cá. Sem app, sem login.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235a2d8c'/%3E%3Cpath d='M32 14 8 24l24 10 24-10z' fill='%23e7b9b5'/%3E%3Cpath d='M18 29v8c0 4 6 7 14 7s14-3 14-7v-8l-14 6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..600,100,1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#5a2d8c;--plum2:#7446a8;--rose:#e7b9b5;--rose2:#f6e1de;--ink:#2b1f38;--mute:#77697f;--paper:#fdf8f7;--line:#efe3e2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.55 Figtree,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- topo: a arte (fundo.jpg) aparece clarinha atrás do título ---------- */
+.hero{position:relative;text-align:center;padding:calc(56px + env(safe-area-inset-top)) 24px 108px;overflow:hidden;background:linear-gradient(180deg,#fff 0%,var(--rose2) 70%,var(--paper) 100%)}
+.hero::before{content:"";position:absolute;inset:-4% -10%;background:url("fundo.jpg") center 30%/cover no-repeat;opacity:.16;mix-blend-mode:multiply}
+.hero > *{position:relative}
+.kick{margin:0;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--plum2);animation:fade .8s .1s both}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:clamp(40px,11.5vw,80px);line-height:.98;margin:10px 0 14px;color:var(--plum);animation:fade .8s .2s both}
+.hero p{max-width:30ch;margin:0 auto;color:#5d4f66;font-size:17px;animation:fade .8s .3s both}
+.rule{width:44px;height:2px;border-radius:2px;background:var(--rose);margin:0 auto 14px}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="rule"></div>
+  <p class="kick">Formatura de Medicina</p>
+  <h1>Dra. Giovanna</h1>
+  <p>Tirou uma foto bonita? Manda pra cá. Todas vão para o álbum dela, na hora.</p>
+</header>
+
+<style>
+main{max-width:520px;margin:-80px auto 0;padding:0 16px calc(40px + env(safe-area-inset-bottom));position:relative;z-index:2}
+.card{background:#fff;border-radius:22px;padding:24px 20px 22px;box-shadow:0 0 0 1px var(--line),0 24px 60px -24px rgba(90,45,140,.35)}
+.field label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.field input{width:100%;font:inherit;font-size:17px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.field input:focus{outline:0;border-color:var(--plum2);box-shadow:0 0 0 4px rgba(231,185,181,.6)}
+.field small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.acts{display:grid;gap:12px;margin-top:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;border-radius:999px;font-weight:700;font-size:18px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:26px;height:26px;flex:none}
+.btn.p{background:var(--plum);color:#fff;box-shadow:0 10px 24px -12px rgba(90,45,140,.6)}
+.btn.s{background:#fff;color:var(--plum);box-shadow:inset 0 0 0 2px var(--plum)}
+.btn:focus-within,.btn:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.vis{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.hint{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--mute);font-size:13px;margin:14px 0 0}
+.hint svg{width:16px;height:16px;flex:none}
+</style>
+<main>
+  <section class="card" aria-label="Enviar fotos">
+    <div class="field">
+      <label for="quem">Seu nome</label>
+      <input type="text" id="quem" placeholder="Ex.: Tia Marta" autocomplete="name" maxlength="40" enterkeyhint="done">
+      <small>Opcional. Só para a Giovanna saber quem clicou cada foto.</small>
+    </div>
+    <div class="acts">
+      <label class="btn p" for="cam">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>
+        Tirar foto agora
+      </label>
+      <input class="vis" type="file" id="cam" accept="image/*" capture="environment">
+      <label class="btn s" for="gal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg>
+        Escolher da galeria
+      </label>
+      <input class="vis" type="file" id="gal" accept="image/*,video/*" multiple>
+    </div>
+    <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Vai direto para o álbum particular dela. Ninguém mais vê.</p>
+  </section>
+
+<style>
+.sent{margin-top:22px;display:none}
+.sent.on{display:block;animation:fade .4s both}
+.sent h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-weight:500;font-size:30px;line-height:1.1;margin:0 0 4px;color:var(--plum)}
+.sent .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ph{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#f3e7e6 center/cover no-repeat;display:grid;place-items:center;color:var(--plum);font-weight:600;font-size:13px;animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
+.ph .ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(43,20,70,.42);transition:background .3s}
+.ph .ring{width:46px;height:46px;transform:rotate(-90deg)}
+.ph .ring circle{fill:none;stroke-width:4}
+.ph .ring .bg{stroke:rgba(255,255,255,.3)}
+.ph .ring .fg{stroke:#fff;stroke-linecap:round;stroke-dasharray:113;stroke-dashoffset:113;transition:stroke-dashoffset .2s}
+.ph.ok .ov{background:transparent}
+.ph.ok .ring{display:none}
+.ph .tick{position:absolute;right:6px;bottom:6px;width:26px;height:26px;border-radius:50%;background:var(--rose2);display:none;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.ph.ok .tick{display:grid;animation:pop .3s both}
+.ph .tick svg{width:15px;height:15px}
+.ph.err .ov{background:rgba(150,30,30,.62)}
+.ph.err .ring{display:none}
+.ph .msg{position:absolute;inset:auto 6px 6px;color:#fff;font-size:11.5px;line-height:1.25;text-align:center;display:none}
+.ph.err .msg{display:block}
+.ph .retry{position:absolute;top:6px;right:6px;border:0;background:#fff;color:#8a1c1c;border-radius:999px;font:inherit;font-size:12px;font-weight:700;padding:5px 10px;display:none;cursor:pointer}
+.ph.err .retry{display:block}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.thanks{margin-top:16px;border-radius:18px;padding:16px 18px;background:var(--rose2);color:var(--plum);display:none;gap:12px;align-items:center}
+.thanks.on{display:flex;animation:fade .4s both}
+.thanks svg{width:34px;height:34px;flex:none}
+.thanks b{display:block;font-size:16px}
+.thanks span{font-size:14px}
+footer.corp{max-width:520px;margin:28px auto 0;padding:18px 20px calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:12px;line-height:1.5}
+footer.corp p{margin:0;font-size:11.5px;color:#9a8ea0}
+</style>
+  <section class="sent" id="sent" aria-live="polite">
+    <h2 id="sentTitle">Suas fotos</h2>
+    <p class="sub" id="sentSub">Pode continuar mandando. Cada uma sobe sozinha.</p>
+    <div class="grid" id="grid"></div>
+    <div class="thanks" id="thanks">
+      <svg viewBox="0 0 24 24" fill="#d99a96"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2.1 0 3.6 1.2 4.4 2.6h2.4C14 6.2 15.5 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>
+      <div><b>Recebido, obrigado!</b><span>A Giovanna vai adorar ver.</span></div>
+    </div>
+  </section>
+</main>
+<style>
+.art{max-width:520px;margin:8px auto 0;padding:0 16px}
+.art figure{margin:0;background:#fff;border-radius:22px;padding:14px;box-shadow:0 0 0 1px var(--line)}
+.art img{display:block;width:100%;height:auto;border-radius:12px}
+</style>
+<section class="art" aria-label="Arte da formatura"><figure><img src="fundo.jpg" alt="Desenhos em roxo da Giovanna: estetoscópio em forma de coração, capelo, diploma, câmera, cachorrinho, gatinhos brindando e a frase In my doctor era" loading="lazy" width="1000" height="1280"></figure></section>
+<footer class="corp">
+  <p>© 2026 Caio · Melhor Namorado do Mundo. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+{
+  /* Link do Google Apps Script (termina em /exec). As fotos vão para a pasta do seu Drive. */
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwYaFY7mDYslwgKZc7mQ4bFvSE7KvI81_Nm9XICiVBevPEWQri7719e9yd1r6jKfIe_xg/exec';
+  const MAX = 35 * 1024 * 1024;
+
+  const $ = id => document.getElementById(id);
+  const quem = $('quem'), grid = $('grid'), sent = $('sent'), thanks = $('thanks');
+  try { quem.value = localStorage.getItem('fotos-quem') || ''; } catch (e) {}
+  quem.addEventListener('input', () => { try { localStorage.setItem('fotos-quem', quem.value); } catch (e) {} });
+
+  const fila = [];
+  let ativo = false, ok = 0, total = 0;
+  const TIPOS = {heic:'image/heic',heif:'image/heif',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',mov:'video/quicktime',mp4:'video/mp4'};
+  const tipoDe = f => f.type || TIPOS[(f.name.split('.').pop() || '').toLowerCase()] || '';
+
+  function tile(f, tipo){
+    const el = document.createElement('div');
+    el.className = 'ph';
+    if (/^image\/(jpeg|png|gif|webp)/.test(tipo)) el.style.backgroundImage = 'url(' + URL.createObjectURL(f) + ')';
+    else el.textContent = /^video/.test(tipo) ? 'vídeo' : 'foto';
+    el.insertAdjacentHTML('beforeend',
+      '<div class="ov"><svg class="ring" viewBox="0 0 46 46"><circle class="bg" cx="23" cy="23" r="18"/><circle class="fg" cx="23" cy="23" r="18"/></svg></div>' +
+      '<div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#5a2d8c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>' +
+      '<div class="msg"></div><button class="retry" type="button">Tentar de novo</button>');
+    grid.prepend(el);
+    return el;
+  }
+  function setProg(it, p){ it.el.querySelector('.fg').style.strokeDashoffset = String(113 * (1 - Math.max(0, Math.min(1, p)))); }
+  function falha(it, msg){
+    it.el.className = 'ph err';
+    it.el.querySelector('.msg').textContent = msg;
+  }
+  function resumo(){
+    $('sentTitle').textContent = ok === 1 ? '1 foto enviada' : ok + ' fotos enviadas';
+    $('sentSub').textContent = fila.length || ativo ? 'Enviando… pode continuar mandando.' : 'Pode continuar mandando. Cada uma sobe sozinha.';
+  }
+
+  function add(files){
+    sent.classList.add('on');
+    Array.from(files).forEach(f => {
+      const tipo = tipoDe(f), el = tile(f, tipo), it = { f, tipo, el };
+      total++;
+      el.querySelector('.retry').addEventListener('click', () => { el.className = 'ph'; setProg(it, 0); fila.push(it); proximo(); });
+      if (!/^(image|video)\//.test(tipo)) return falha(it, 'Só fotos e vídeos');
+      if (f.size > MAX) return falha(it, 'Grande demais (máx. 35 MB)');
+      fila.push(it);
+    });
+    resumo();
+    proximo();
+  }
+
+  function proximo(){
+    if (ativo) return;
+    const it = fila.shift();
+    if (!it) { resumo(); return; }
+    ativo = true; resumo(); setProg(it, .04);
+    const r = new FileReader();
+    r.onload = () => {
+      const b64 = String(r.result).split(',')[1] || '';
+      const x = new XMLHttpRequest();
+      x.open('POST', ENDPOINT);
+      x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+      x.upload.onprogress = e => { if (e.lengthComputable) setProg(it, .05 + .85 * e.loaded / e.total); };
+      x.onload = () => {
+        let res = null; try { res = JSON.parse(x.responseText); } catch (e) {}
+        if (x.status >= 200 && x.status < 300 && res && res.ok) {
+          setProg(it, 1); it.el.className = 'ph ok'; ok++;
+          thanks.classList.add('on');
+        } else falha(it, (res && res.erro) || 'Não foi. Tente de novo');
+        ativo = false; proximo();
+      };
+      x.onerror = () => { falha(it, 'Sem conexão. Tente de novo'); ativo = false; proximo(); };
+      x.send(JSON.stringify({ b64, nome: it.f.name || 'foto.jpg', tipo: it.tipo, quem: quem.value }));
+    };
+    r.onerror = () => { falha(it, 'Não consegui ler'); ativo = false; proximo(); };
+    r.readAsDataURL(it.f);
+  }
+
+  ['cam', 'gal'].forEach(id => {
+    const inp = $(id);
+    inp.addEventListener('change', () => { if (inp.files && inp.files.length) add(inp.files); inp.value = ''; });
+  });
+
+}
+</script>
+</body>
+</html>
